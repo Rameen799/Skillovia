@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Courses | Skillovia</title>
+
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+      color: #fff;
+      min-height: 100vh;
+    }
+
+    .wrap {
+      max-width: 1200px;
+      margin: 50px auto;
+      padding: 20px;
+    }
+
+    h1 {
+      text-align: center;
+      font-size: 2.4rem;
+      color: #00eaff;
+      margin-bottom: 8px;
+    }
+
+    p.sub {
+      text-align: center;
+      opacity: 0.8;
+      margin-bottom: 40px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 40px 24px;
+      justify-items: center;
+    }
+
+    .course {
+      width: 100%;
+      max-width: 340px;
+      position: relative;
+      background: rgba(255, 255, 255, 0.08);
+      border-radius: 16px;
+      padding: 20px;
+      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.4);
+      backdrop-filter: blur(10px);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      overflow: hidden;
+    }
+
+    .course:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.6);
+    }
+
+    .course img {
+      width: 100%;
+      height: 160px;
+      border-radius: 12px;
+      object-fit: cover;
+      margin-bottom: 15px;
+    }
+
+    .course h3 {
+      margin: 0;
+      color: #00e6ff;
+      font-size: 1.2rem;
+    }
+
+    .course p {
+      opacity: 0.85;
+      font-size: 0.9rem;
+      margin: 8px 0 14px;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 10px 14px;
+      border-radius: 8px;
+      background: linear-gradient(90deg, #00bfff, #00ffcc);
+      color: #000;
+      text-decoration: none;
+      font-weight: 700;
+      transition: 0.3s;
+    }
+
+    .btn:hover {
+      background: linear-gradient(90deg, #00ffcc, #00bfff);
+      box-shadow: 0 0 12px #00ffcc;
+    }
+
+    @media (max-width: 1000px) {
+      .grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 32px 20px;
+      }
+    }
+
+    @media (max-width: 650px) {
+      .grid {
+        grid-template-columns: 1fr;
+        gap: 28px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="wrap">
+    <h1>Explore Our Courses</h1>
+    <p class="sub">Welcome <%= userName || 'Learner' %> — select a course to begin your journey 🚀</p>
+
+    <div class="grid">
+      <% if (courses && courses.length > 0) { %>
+        <% courses.forEach(course => { %>
+          <div class="course">
+            <img src="<%= course.image %>" alt="<%= course.title %>">
+            <h3><%= course.title %></h3>
+            <p><%= course.description %></p>
+            <a href="/courses/<%= course._id %>/dashboard" class="btn btn-primary">Start Learning</a>
+          </div>
+        <% }); %>
+      <% } else { %>
+        <p>No courses found in the database 😢</p>
+      <% } %>
+    </div>
+  </div>
+</body>
+</html>

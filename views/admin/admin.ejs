@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Admin Dashboard | Skillovia</title>
+  <link rel="stylesheet" href="/css/admin.css">
+</head>
+<body>
+  <h1>Admin Dashboard</h1>
+
+  <section>
+    <h2>Registered Users</h2>
+    <ul>
+      <% users.forEach(u => { %>
+        <li><strong><%= u.name %></strong> - <%= u.email %></li>
+      <% }) %>
+    </ul>
+  </section>
+
+  <section>
+    <h2>User Progress</h2>
+    <table border="1" cellpadding="10">
+      <thead>
+        <tr>
+          <th>User</th>
+          <th>Course</th>
+          <th>Progress</th>
+        </tr>
+      </thead>
+      <tbody>
+        <% progress.forEach(p => { %>
+          <tr>
+            <td><%= p.userId.name %></td>
+            <td><%= p.courseId.title %></td>
+            <td><%= p.percent %>%</td>
+          </tr>
+        <% }) %>
+      </tbody>
+    </table>
+  </section>
+</body>
+</html>

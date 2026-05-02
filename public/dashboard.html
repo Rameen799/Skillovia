@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - Skillovia</title>
+    <link rel="stylesheet" href="style.css">
+    
+
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">
+                <a href="/"><span class="neon-text">Skillovia</span></a>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="/">Home</a></li>
+                <li><a href="/courses">Courses</a></li>
+                <li><a href="/dashboard">Dashboard</a></li>
+                <li id="admin-link" style="display: none;"><a href="/admin">Admin</a></li>
+                <li>
+                    <span id="user-name"></span>
+                    <button id="logout-btn" class="btn-logout">Logout</button>
+                </li>
+            </ul>
+        </div>
+    </nav>
+
+    <main class="dashboard-page">
+        <div class="dashboard-container">
+            <h1 class="page-title">My Dashboard</h1>
+            
+            <div class="dashboard-tabs">
+                <button class="tab-btn active" data-tab="overview">Overview</button>
+                <button class="tab-btn" data-tab="roadmap">Roadmap</button>
+                <button class="tab-btn" data-tab="quiz">Quiz</button>
+                <button class="tab-btn" data-tab="chatbot">Chatbot</button>
+                <button class="tab-btn" data-tab="progress">Progress</button>
+            </div>
+
+            <div id="overview" class="tab-content active">
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <h3>Total Courses</h3>
+                        <p class="stat-number" id="total-courses">0</p>
+                    </div>
+                    <div class="stat-card">
+                        <h3>Completed</h3>
+                        <p class="stat-number" id="completed-courses">0</p>
+                    </div>
+                    <div class="stat-card">
+                        <h3>Quizzes Taken</h3>
+                        <p class="stat-number" id="total-quizzes">0</p>
+                    </div>
+                    <div class="stat-card">
+                        <h3>Average Score</h3>
+                        <p class="stat-number" id="avg-score">0%</p>
+                    </div>
+                </div>
+                <div class="my-courses">
+                    <h2>My Courses</h2>
+                    <div id="my-courses-list" class="courses-list"></div>
+                </div>
+            </div>
+
+            <div id="roadmap" class="tab-content">
+                <h2>Learning Roadmap</h2>
+                <div id="roadmap-header" style="margin-bottom: 1rem;"></div>
+                <div id="roadmap-container">
+                    <p>Select a course from "My Courses" to view its roadmap</p>
+                </div>
+            </div>
+
+            <div id="quiz" class="tab-content">
+                <h2>Quiz Section</h2>
+                <div id="quiz-container">
+                    <p>Select a course to take a quiz</p>
+                </div>
+            </div>
+
+            <div id="chatbot" class="tab-content">
+  <div class="chatbot-wrapper">
+    <div class="chatbot-header">
+      <div class="chatbot-avatar">
+        <div class="avatar-pulse"></div>
+        <span class="avatar-icon">AI</span>
+      </div>
+      <div class="chatbot-info">
+        <h3 class="chatbot-title">Skillovia Assistant</h3>
+        <span class="chatbot-status">
+          <span class="status-dot"></span>Online
+        </span>
+      </div>
+    </div>
+
+    <div id="chat-messages" class="chat-messages"></div>
+    <div class="chat-input-container">
+      <input type="text" id="chat-input" 
+        placeholder="Ask me anything about your courses..." 
+        autocomplete="off" />
+      <button id="send-btn">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+      </button>
+    </div>
+  </div>
+</div>
+
+            <div id="progress" class="tab-content">
+                <h2>Progress Tracking</h2>
+                <div id="progress-container" class="progress-list"></div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <p>&copy; 2024 Skillovia. All rights reserved.</p>
+    </footer>
+
+    <script src="js/auth.js"></script>
+    <script src="js/dashboard.js"></script>
+</body>
+</html>
+

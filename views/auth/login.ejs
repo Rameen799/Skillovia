@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Login</title>
+  <style>
+    /* same styles you provided — kept for aesthetics */
+    body {
+      margin: 0; padding: 0; font-family: "Segoe UI", sans-serif;
+      height: 100vh; display: flex; justify-content: center; align-items: center;
+      background: linear-gradient(135deg, #667eea, #764ba2);
+    }
+    .scene { width: 400px; height: 500px; perspective: 1200px; }
+    .card { width: 100%; height: 100%; position: relative; transform-style: preserve-3d; transition: transform 0.8s ease; }
+    .card.flipped { transform: rotateY(180deg); }
+    .card__face { position: absolute; width: 100%; height: 100%; backface-visibility: hidden; border-radius: 20px; box-shadow: 0 15px 30px rgba(0,0,0,0.2); overflow: hidden; }
+    .card__face--front { background: #fff; display:flex; flex-direction:column; align-items:center; justify-content:center; padding:40px; }
+    .card__face--front img { width:100px; margin-bottom:15px; cursor:pointer; transition: transform .2s; }
+    .card__face--front img:hover { transform: scale(1.1); }
+    .card__face--front h1 { margin-bottom:20px; font-size:24px; color:#333; }
+    .form-group { margin-bottom:15px; width:100%; }
+    .form-group input { width:100%; padding:12px; border-radius:8px; border:1px solid #ccc; font-size:15px; outline:none; }
+    .form-group input:focus { border-color:#667eea; box-shadow:0 0 6px rgba(102,126,234,0.6);}
+    button { width:100%; padding:12px; border-radius:8px; border:none; font-size:16px; font-weight:bold; cursor:pointer; background:linear-gradient(135deg,#667eea,#764ba2); color:white; transition:.3s; }
+    button:hover { transform: translateY(-2px); box-shadow:0 8px 20px rgba(102,126,234,0.5); }
+    .link { display:block; margin-top:10px; font-size:14px; color:#667eea; text-decoration:none; }
+    .link:hover { text-decoration:underline; }
+    .card__face--back { background: linear-gradient(135deg,#764ba2,#667eea); color:white; transform:rotateY(180deg); display:flex; flex-direction:column; justify-content:center; align-items:center; padding:30px; text-align:center; }
+    .card__face--back img { width:120px; margin-bottom:15px; cursor:pointer; }
+    .card__face--back h2 { margin-bottom:10px; }
+  </style>
+</head>
+<body>
+  <div class="scene">
+    <div class="card" id="cardBox">
+      <div class="card__face card__face--front">
+        <img src="https://cdn-icons-png.flaticon.com/512/921/921071.png" alt="Cartoon" id="flipTrigger" />
+        <h1>Login</h1>
+        <form action="/login" method="POST">
+          <div class="form-group">
+            <input type="email" name="email" placeholder="Email" required />
+          </div>
+          <div class="form-group">
+            <input type="password" name="password" placeholder="Password" required />
+          </div>
+          <button type="submit">Login</button>
+        </form>
+        <a href="/register" class="link">Don’t have an account? Register</a>
+      </div>
+
+      <div class="card__face card__face--back">
+        <img src="https://cdn-icons-png.flaticon.com/512/2729/2729025.png" alt="Cartoon" id="flipBack" />
+        <h2>Welcome Back!</h2>
+        <p>Happy to see you 😊<br>Click the cartoon to flip again.</p>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const card = document.getElementById("cardBox");
+    const flipTrigger = document.getElementById("flipTrigger");
+    const flipBack = document.getElementById("flipBack");
+    flipTrigger.addEventListener("click", () => card.classList.add("flipped"));
+    flipBack.addEventListener("click", () => card.classList.remove("flipped"));
+  </script>
+</body>
+</html>

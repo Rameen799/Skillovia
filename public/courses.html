@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Courses - Skillovia</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">
+                <a href="/"><span class="neon-text">Skillovia</span></a>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="/">Home</a></li>
+                <li><a href="/courses">Courses</a></li>
+                <li id="dashboard-link" style="display: none;"><a href="/dashboard">Dashboard</a></li>
+                <li id="admin-link" style="display: none;"><a href="/admin">Admin</a></li>
+                <li id="auth-menu">
+                    <a href="/login" class="btn-login" id="login-btn">Login</a>
+                    <span id="user-name" style="display: none;"></span>
+                    <button id="logout-btn" class="btn-logout" style="display: none;">Logout</button>
+                </li>
+            </ul>
+        </div>
+    </nav>
+
+    <main class="courses-page">
+        <section class="courses-section">
+            <h1 class="page-title">Our Courses</h1>
+            <p style="text-align: center; color: var(--text-secondary); margin-bottom: 2rem;">
+                Explore our comprehensive courses and start your learning journey today
+            </p>
+            <div id="courses-container" class="courses-grid">
+                <div class="loading">Loading courses...</div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <p>&copy; 2024 Skillovia. All rights reserved.</p>
+    </footer>
+
+    <script src="js/auth.js"></script>
+    <script src="js/courses.js"></script>
+</body>
+</html>
+

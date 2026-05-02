@@ -1,0 +1,15 @@
+<header style="padding:12px 24px; background:rgba(255,255,255,0.04); display:flex; justify-content:space-between; align-items:center;">
+  <div>
+    <a href="/courses" style="color:#fff; text-decoration:none; font-weight:700; font-size:18px;">Skillovia</a>
+  </div>
+  <nav>
+    <% if (typeof userName !== 'undefined' && userName) { %>
+      <span style="color:#fff; margin-right:12px;">Hi, <%= userName %></span>
+      <a href="/progress/analyzer" style="color:#fff; margin-right:12px;">Analyzer</a>
+      <a href="/logout" style="color:#fff;">Logout</a>
+    <% } else { %>
+      <a href="/login" style="color:#fff; margin-right:12px;">Login</a>
+      <a href="/register" style="color:#fff;">Register</a>
+    <% } %>
+  </nav>
+</header>

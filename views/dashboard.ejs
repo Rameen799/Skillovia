@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Course Dashboard</title>
+  <style>
+    body { margin:0; font-family:'Poppins', sans-serif; background: linear-gradient(135deg,#141e30,#243b55); color:#fff; min-height:100vh; }
+    .container{ max-width:1100px; margin:40px auto; background: rgba(255,255,255,0.04); padding:28px; border-radius:16px; backdrop-filter: blur(8px); }
+    h1{ text-align:center; }
+    .grid{ display:grid; grid-template-columns: 1fr 380px; gap:20px; margin-top:18px; }
+    .card{ padding:16px; background: rgba(255,255,255,0.03); border-radius:10px; box-shadow:0 8px 30px rgba(0,0,0,0.4); }
+    .lessons li{ margin-bottom:8px; }
+    .btn{ padding:8px 12px; background:linear-gradient(90deg,#00bfff,#00ffcc); color:#000; border-radius:8px; text-decoration:none; font-weight:700; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1><%= course ? course.title : 'Dashboard' %> — Welcome, <%= name %></h1>
+
+    <div class="grid">
+      <div>
+        <div class="card">
+          <h2>Learn Materials</h2>
+          <% if (course && course.lessons && course.lessons.length) { %>
+            <ul class="lessons">
+              <% course.lessons.forEach((l, idx) => { %>
+                <li><strong><%= idx+1 %>. <%= l.title %></strong><p><%= l.content.substring(0,120) %>...</p></li>
+              <% }) %>
+            </ul>
+          <% } else { %>
+            <p>No lessons yet. Admin can add lessons.</p>
+          <% } %>
+        </div>
+
+        <div class="card" style="margin-top:18px;">
+          <h2>Quizzes</h2>
+          <p>Test your knowledge with short quizzes.</p>
+          <% if (course) { %>
+            <a class="btn" href="/quiz/course/<%= course._id %>">Start Sample Quiz</a>
+          <% } %>
+        </div>
+      </div>
+
+      <div>
+        <div class="card">
+          <h2>Quick Progress</h2>
+          <div style="height:12px;background:rgba(255,255,255,0.12);border-radius:8px;overflow:hidden;">
+            <div style="width:60%;height:12px;background:linear-gradient(90deg,#00ffcc,#00bfff);"></div>
+          </div>
+          <p style="margin-top:12px;">Lessons completed: 4 / 10</p>
+        </div>
+
+        <div class="card" style="margin-top:18px;">
+          <h2>Chat Help</h2>
+          <div style="height:220px;background:rgba(0,0,0,0.2);border-radius:8px;padding:12px;overflow:auto;">
+            <div style="background:rgba(255,255,255,0.08);padding:8px;border-radius:8px;">Hi! Ask me about the course.</div>
+            <a class="btn" href="/chatbot?course=<%= course.title %>">Ask Chatbot</a>
+
+          </div>
+                  <div class="card" style="margin-top:18px;">
+          <h2>Roadmap to Master <%= course ? course.title : "this course" %></h2>
+          <ul>
+            <li>Understand basics and terminology.</li>
+            <li>Learn core algorithms and logic building.</li>
+            <li>Build small projects step by step.</li>
+            <li>Study advanced concepts with tutorials.</li>
+          </ul>
+        </div>
+
+        <div class="card" style="margin-top:18px;">
+          <h2>Top YouTube Channels</h2>
+          <ul>
+            <li><a href="https://www.youtube.com/@freecodecamp" target="_blank">freeCodeCamp</a></li>
+            <li><a href="https://www.youtube.com/@Simplilearn" target="_blank">Simplilearn</a></li>
+            <li><a href="https://www.youtube.com/@AIExplained" target="_blank">AI Explained</a></li>
+          </ul>
+        </div>
+
+        <div class="card" style="margin-top:18px;">
+          <h2>Course Outline</h2>
+          <% if (course && course.outline && course.outline.length) { %>
+            <ul>
+              <% course.outline.forEach((o, i) => { %>
+                <li><%= i+1 %>. <%= o %></li>
+              <% }) %>
+            </ul>
+          <% } else { %>
+            <p>Outline coming soon...</p>
+          <% } %>
+        </div>
+
+        <div class="card" style="margin-top:18px;">
+          <h2>Suggestions</h2>
+          <% if (suggestions && suggestions.length) { %>
+            <ul>
+              <% suggestions.forEach(s => { %>
+                <li><%= s.text %></li>
+              <% }) %>
+            </ul>
+          <% } else { %>
+            <p>No suggestions yet for this course.</p>
+          <% } %>
+        </div>
+
+        </div>
+      </div>
+    </div>
+
+    <div style="text-align:center; margin-top:18px;">
+      <a class="btn" href="/courses">Back to courses</a>
+      <a class="btn" href="/logout" style="margin-left:8px;background:linear-gradient(90deg,#ff512f,#dd2476); color:#fff;">Logout</a>
+    </div>
+  </div>
+</body>
+</html>

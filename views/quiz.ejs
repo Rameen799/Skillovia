@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Quiz</title>
+  <style>
+    body { margin:0; font-family: 'Poppins', sans-serif; background: linear-gradient(135deg,#141e30,#243b55); color:#fff; }
+    .wrap{ max-width:900px; margin:40px auto; padding:20px; }
+    .q{ background: rgba(255,255,255,0.04); padding:18px; border-radius:8px; margin-bottom:12px; }
+    .btn{ padding:10px 14px; border-radius:8px; background:linear-gradient(90deg,#00bfff,#00ffcc); color:#000; text-decoration:none; font-weight:700; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <h1><%= quiz.title %></h1>
+    <form action="#" method="POST">
+      <% quiz.questions.forEach((qq, i) => { %>
+        <div class="q">
+          <p><strong><%= i+1 %>. </strong><%= qq.q %></p>
+          <% qq.choices.forEach((c, idx) => { %>
+            <label style="display:block; margin:6px 0;">
+              <input type="radio" name="q<%= i %>" value="<%= idx %>" /> <%= c %>
+            </label>
+          <% }) %>
+        </div>
+      <% }) %>
+
+      <button class="btn" type="submit">Submit (demo)</button>
+    </form>
+  </div>
+</body>
+</html>
